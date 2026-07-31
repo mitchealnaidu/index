@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mitesh Mitcheal Naidu — Electrical &amp; IT Technician</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0F1613;
+    --panel: #16211C;
+    --panel-raised: #1C2A23;
+    --line: #2A3A32;
+    --line-soft: #1F2C26;
+    --copper: #C87137;
+    --copper-bright: #E28B4E;
+    --amber: #E8A33D;
+    --paper: #ECE7DA;
+    --paper-dim: #A9B2AB;
+    --paper-faint: #6E7B73;
+    --green-live: #7FBF8A;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-body: 'Inter', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--paper);
+    font-family:var(--font-body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--copper);color:#0F1613;}
+
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size: 42px 42px;
+    opacity:0.35;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 32px;}
+
+  /* ---------- Nav plate ---------- */
+  .navplate{
+    position:sticky; top:0; z-index:50;
+    background:rgba(15,22,19,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .navplate .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px;}
+  .navplate .brand{
+    font-family:var(--font-mono);
+    font-size:13px;
+    letter-spacing:0.12em;
+    color:var(--copper-bright);
+    display:flex;align-items:center;gap:8px;
+  }
+  .navplate .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--green-live);box-shadow:0 0 6px var(--green-live);animation:pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+  .navplate nav{display:flex;gap:28px;}
+  .navplate nav a{
+    color:var(--paper-dim);
+    text-decoration:none;
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    transition:color 0.2s;
+  }
+  .navplate nav a:hover{color:var(--amber);}
+  @media (max-width:640px){ .navplate nav{display:none;} }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:96px 0 72px;position:relative;}
+  .plate-label{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--amber);
+    border:1px solid rgba(232,163,61,0.4);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:6px 12px;
+    margin-bottom:28px;
+  }
+  .plate-label::before{content:"⚡";font-size:13px;}
+  .hero-grid{display:grid;grid-template-columns:1.35fr 0.9fr;gap:56px;align-items:center;}
+  @media (max-width:800px){ .hero-grid{grid-template-columns:1fr;} .hero{padding:64px 0 48px;} }
+
+  h1.name{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(40px,6vw,68px);
+    line-height:1.02;
+    letter-spacing:-0.01em;
+    color:var(--paper);
+  }
+  h1.name span{color:var(--copper-bright);display:block;}
+  .role-line{
+    font-family:var(--font-mono);
+    font-size:15px;
+    color:var(--paper-dim);
+    margin-top:20px;
+    letter-spacing:0.02em;
+  }
+  .role-line .sep{color:var(--copper);margin:0 8px;}
+  .hero-summary{
+    margin-top:24px;
+    font-size:16.5px;
+    color:var(--paper-dim);
+    max-width:52ch;
+  }
+  .hero-cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--font-mono);
+    font-size:13px;
+    letter-spacing:0.04em;
+    padding:12px 22px;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:all 0.2s;
+    border:1px solid var(--line);
+  }
+  .btn-solid{background:var(--copper);color:#14100B;border-color:var(--copper);font-weight:600;}
+  .btn-solid:hover{background:var(--copper-bright);}
+  .btn-ghost{color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--amber);color:var(--amber);}
+
+  .photo-frame{
+    position:relative;
+    aspect-ratio:3/4;
+    border:1px solid var(--line);
+    background:var(--panel);
+    padding:10px;
+  }
+  .photo-frame img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(0.92) contrast(1.03);}
+  .photo-frame .corner{position:absolute;width:14px;height:14px;border:2px solid var(--amber);}
+  .photo-frame .c-tl{top:-1px;left:-1px;border-right:none;border-bottom:none;}
+  .photo-frame .c-tr{top:-1px;right:-1px;border-left:none;border-bottom:none;}
+  .photo-frame .c-bl{bottom:-1px;left:-1px;border-right:none;border-top:none;}
+  .photo-frame .c-br{bottom:-1px;right:-1px;border-left:none;border-top:none;}
+  .photo-tag{
+    position:absolute; bottom:-14px; left:50%;
+    transform:translateX(-50%);
+    background:var(--bg);
+    border:1px solid var(--line);
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    color:var(--paper-faint);
+    padding:5px 14px;
+    white-space:nowrap;
+  }
+
+  /* ---------- section shell ---------- */
+  section{padding:88px 0;border-top:1px solid var(--line-soft);}
+  .section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:44px;}
+  .section-num{font-family:var(--font-mono);color:var(--copper);font-size:13px;}
+  .section-title{font-family:var(--font-display);font-weight:600;font-size:28px;color:var(--paper);}
+  .section-sub{font-family:var(--font-mono);font-size:12px;color:var(--paper-faint);margin-left:auto;letter-spacing:0.06em;text-transform:uppercase;}
+  @media (max-width:640px){ .section-sub{display:none;} }
+
+  /* ---------- profile / about ---------- */
+  .about-grid{display:grid;grid-template-columns:1.2fr 0.8fr;gap:48px;}
+  @media (max-width:760px){ .about-grid{grid-template-columns:1fr;} }
+  .about-text p{color:var(--paper-dim);font-size:16px;margin-bottom:16px;}
+  .about-text strong{color:var(--paper);font-weight:600;}
+  .spec-sheet{border:1px solid var(--line);background:var(--panel);}
+  .spec-row{display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line-soft);font-family:var(--font-mono);font-size:13px;}
+  .spec-row:last-child{border-bottom:none;}
+  .spec-row .k{color:var(--paper-faint);text-transform:uppercase;letter-spacing:0.06em;}
+  .spec-row .v{color:var(--paper);text-align:right;}
+  .hobby-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+  .hobby-tags span{
+    font-family:var(--font-mono);font-size:12px;color:var(--paper-dim);
+    border:1px solid var(--line);padding:6px 12px;
+  }
+
+  /* ---------- experience wiring timeline ---------- */
+  .circuit{position:relative;padding-left:36px;}
+  .circuit::before{
+    content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;
+    background:repeating-linear-gradient(to bottom, var(--copper) 0, var(--copper) 6px, transparent 6px, transparent 12px);
+  }
+  .node{position:relative;padding-bottom:56px;}
+  .node:last-child{padding-bottom:0;}
+  .node::before{
+    content:"";position:absolute;left:-36px;top:4px;width:14px;height:14px;
+    border-radius:50%;background:var(--bg);border:2px solid var(--amber);
+  }
+  .node::after{
+    content:"";position:absolute;left:-31px;top:9px;width:4px;height:4px;border-radius:50%;background:var(--amber);
+  }
+  .node-date{font-family:var(--font-mono);font-size:12px;color:var(--copper-bright);letter-spacing:0.06em;margin-bottom:6px;}
+  .node-title{font-family:var(--font-display);font-weight:600;font-size:19px;color:var(--paper);margin-bottom:4px;}
+  .node-org{font-family:var(--font-mono);font-size:12.5px;color:var(--paper-faint);margin-bottom:12px;text-transform:uppercase;letter-spacing:0.05em;}
+  .node-body{color:var(--paper-dim);font-size:15px;max-width:62ch;}
+  .role-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+  .role-tags span{font-family:var(--font-mono);font-size:11px;background:rgba(200,113,55,0.14);color:var(--copper-bright);padding:4px 9px;border:1px solid rgba(200,113,55,0.3);}
+
+  /* ---------- education ---------- */
+  .edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  @media (max-width:640px){ .edu-grid{grid-template-columns:1fr;} }
+  .edu-card{background:var(--panel);padding:26px 24px;}
+  .edu-year{font-family:var(--font-mono);font-size:11px;color:var(--amber);letter-spacing:0.08em;margin-bottom:10px;}
+  .edu-school{font-family:var(--font-display);font-weight:600;font-size:17px;color:var(--paper);margin-bottom:6px;}
+  .edu-note{font-size:13.5px;color:var(--paper-dim);}
+
+  /* ---------- skills as gauges ---------- */
+  .gauge-list{display:flex;flex-direction:column;gap:22px;}
+  .gauge{display:grid;grid-template-columns:150px 1fr 60px;align-items:center;gap:18px;}
+  @media (max-width:600px){ .gauge{grid-template-columns:110px 1fr 46px;gap:12px;} }
+  .gauge-label{font-family:var(--font-mono);font-size:13px;color:var(--paper);letter-spacing:0.04em;}
+  .gauge-track{height:8px;background:var(--panel-raised);border:1px solid var(--line);position:relative;overflow:hidden;}
+  .gauge-fill{height:100%;background:linear-gradient(90deg,var(--copper),var(--amber));width:0%;transition:width 1.4s cubic-bezier(.16,1,.3,1);position:relative;}
+  .gauge-fill::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg, rgba(15,22,19,0.35) 0, rgba(15,22,19,0.35) 1px, transparent 1px, transparent 8px);}
+  .gauge-val{font-family:var(--font-mono);font-size:13px;color:var(--paper-faint);text-align:right;}
+
+  /* ---------- reference / contact ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+  @media (max-width:700px){ .contact-grid{grid-template-columns:1fr;} }
+  .contact-block .label{font-family:var(--font-mono);font-size:11px;color:var(--paper-faint);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;}
+  .contact-block a, .contact-block .val{color:var(--paper);font-size:16px;text-decoration:none;font-family:var(--font-display);}
+  .contact-block a:hover{color:var(--amber);}
+  .contact-list{display:flex;flex-direction:column;gap:22px;}
+  .ref-card{border:1px solid var(--line);background:var(--panel);padding:20px 22px;}
+  .ref-card .label{margin-bottom:10px;}
+  .ref-name{font-family:var(--font-display);font-size:16px;color:var(--paper);margin-bottom:4px;}
+  .ref-role{font-family:var(--font-mono);font-size:12px;color:var(--paper-faint);margin-bottom:10px;}
+  .ref-phone{font-family:var(--font-mono);font-size:13px;color:var(--copper-bright);}
+
+  footer{border-top:1px solid var(--line-soft);padding:36px 0;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  footer p{font-family:var(--font-mono);font-size:11.5px;color:var(--paper-faint);letter-spacing:0.04em;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .navplate .brand .dot{animation:none;}
+    .gauge-fill{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="navplate">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>M.M.NAIDU // NADI, FJ</div>
+    <nav>
+      <a href="#profile">Profile</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="plate-label">Panel status — live</div>
+      <h1 class="name">Mitesh Mitcheal<span>Naidu</span></h1>
+      <p class="role-line">Electrical Technician <span class="sep">/</span> IT Administrator <span class="sep">/</span> Import Agent</p>
+      <p class="hero-summary">I keep the current flowing and the network up — eight years at Rights Electrical wiring job sites, running the office server, and moving import goods where they need to go. Based in Nadi, Fiji.</p>
+      <div class="hero-cta">
+        <a class="btn btn-solid" href="mailto:mitchealnaidu@gmail.com">Send an email</a>
+        <a class="btn btn-ghost" href="tel:+6798413583">+679 841 3583</a>
+      </div>
+    </div>
+    <div class="photo-frame">
+      <img src="mitesh.jpg" alt="Portrait of Mitesh Mitcheal Naidu">
+      <div class="corner c-tl"></div><div class="corner c-tr"></div>
+      <div class="corner c-bl"></div><div class="corner c-br"></div>
+      <div class="photo-tag">FIG. 01 — TECHNICIAN</div>
+    </div>
+  </div>
+</header>
+
+<section id="profile">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <span class="section-title">Profile</span>
+      <span class="section-sub">Spec sheet</span>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm 26, and I've spent my career at the point where the electrical and the digital meet — <strong>wiring circuits by day and maintaining company servers in between</strong>. Eight years at Rights Electrical took me from apprentice to a role covering IT administration, master electrical work, and import logistics, before I stepped up to manage the workflow around all three.</p>
+        <p>I picked up mobile phone repair on the side while studying, mostly to keep the lights on financially — turns out fixing a cracked charging port and troubleshooting a network switch use the same patience. <strong>Quick to learn, calm under pressure, and happiest when something that was broken now works.</strong></p>
+        <div class="hobby-tags">
+          <span>Soccer</span><span>Snooker</span><span>Squash</span><span>Gym</span><span>Video gaming</span><span>Reading</span>
+        </div>
+      </div>
+      <div class="spec-sheet">
+        <div class="spec-row"><span class="k">Age</span><span class="v">26</span></div>
+        <div class="spec-row"><span class="k">Location</span><span class="v">Nadi, Fiji</span></div>
+        <div class="spec-row"><span class="k">Phone</span><span class="v">+679 8413583</span></div>
+        <div class="spec-row"><span class="k">Email</span><span class="v">mitchealnaidu@gmail.com</span></div>
+        <div class="spec-row"><span class="k">Certified</span><span class="v">Wireman's Mod. 1–3</span></div>
+        <div class="spec-row"><span class="k">First aid</span><span class="v">Pacific First Aid &amp; CPR</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <span class="section-title">Work experience</span>
+      <span class="section-sub">Run history</span>
+    </div>
+    <div class="circuit">
+      <div class="node">
+        <div class="node-date">2018 — 2026</div>
+        <div class="node-title">IT Administrator, Electrical Technician &amp; Import Agent</div>
+        <div class="node-org">Rights Electrical</div>
+        <div class="node-body">Worked as a system analyst maintaining the company's webpage and server alongside outside contractors, and as a master electrician getting job sites finished on time. Handled import logistics to deliver goods to spec, then moved into a management role keeping the wider workflow efficient.</div>
+        <div class="role-tags"><span>Server maintenance</span><span>Master electrician</span><span>Import logistics</span><span>Team management</span></div>
+      </div>
+      <div class="node">
+        <div class="node-date">While studying</div>
+        <div class="node-title">Mobile Technician</div>
+        <div class="node-org">Freelance</div>
+        <div class="node-body">Diagnosed and repaired mobile phones and other electronic gadgets on the side, supporting studies financially while building hands-on troubleshooting skill.</div>
+        <div class="role-tags"><span>Diagnostics</span><span>Repair</span><span>Customer service</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <span class="section-title">Education</span>
+      <span class="section-sub">Certifications on file</span>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-year">2006 — 2013</div>
+        <div class="edu-school">Nadi Sangam Primary School</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2014 — 2018</div>
+        <div class="edu-school">Swami Vivekananda College</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2019 — 2020</div>
+        <div class="edu-school">Fiji National University — TAFE NSW, Nadi</div>
+        <div class="edu-note">Diploma of International Technology Networking</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2023</div>
+        <div class="edu-school">Fiji National University — NTPC, Lautoka</div>
+        <div class="edu-note">Certificate of Wireman's Module 1, 2 &amp; 3</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2026</div>
+        <div class="edu-school">Fiji Red Cross Society</div>
+        <div class="edu-note">Certificate of Pacific First Aid &amp; CPR</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <span class="section-title">Skills</span>
+      <span class="section-sub">Meter reading, 0–5V</span>
+    </div>
+    <div class="gauge-list" id="gaugeList">
+      <div class="gauge"><span class="gauge-label">Competitive</span><div class="gauge-track"><div class="gauge-fill" data-val="90"></div></div><span class="gauge-val">4.5V</span></div>
+      <div class="gauge"><span class="gauge-label">Energetic</span><div class="gauge-track"><div class="gauge-fill" data-val="90"></div></div><span class="gauge-val">4.5V</span></div>
+      <div class="gauge"><span class="gauge-label">Enthusiastic</span><div class="gauge-track"><div class="gauge-fill" data-val="80"></div></div><span class="gauge-val">4.0V</span></div>
+      <div class="gauge"><span class="gauge-label">Observant</span><div class="gauge-track"><div class="gauge-fill" data-val="100"></div></div><span class="gauge-val">5.0V</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <span class="section-title">Contact &amp; reference</span>
+      <span class="section-sub">Terminal block</span>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-list">
+        <div class="contact-block">
+          <div class="label">Phone</div>
+          <a href="tel:+6798413583">+679 8413583</a>
+        </div>
+        <div class="contact-block">
+          <div class="label">Email</div>
+          <a href="mailto:mitchealnaidu@gmail.com">mitchealnaidu@gmail.com</a>
+        </div>
+        <div class="contact-block">
+          <div class="label">Address</div>
+          <span class="val">Nadi, Fiji</span>
+        </div>
+      </div>
+      <div class="ref-card">
+        <div class="label">Reference</div>
+        <div class="ref-name">Mr. Monish</div>
+        <div class="ref-role">Engineer, Rights Electrical</div>
+        <div class="ref-phone">+679 8413583</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>MITESH MITCHEAL NAIDU — NADI, FIJI</p>
+    <p>PANEL REV. 2026</p>
+  </div>
+</footer>
+
+<script>
+  const gauges = document.querySelectorAll('.gauge-fill');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const el = entry.target;
+        el.style.width = el.dataset.val + '%';
+        io.unobserve(el);
+      }
+    });
+  }, {threshold:0.3});
+  gauges.forEach(g => io.observe(g));
+</script>
+
+</body>
+</html>
